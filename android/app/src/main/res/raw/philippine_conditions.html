@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src https://embed.waze.com; connect-src https://api.open-meteo.com">
+<title>Philippine traffic and weather</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.45 system-ui,sans-serif}body{max-width:52rem;margin:auto;padding:1rem}
+header{display:flex;align-items:end;gap:.7rem}label{flex:1}select,button{font:inherit;min-height:44px;border-radius:8px;padding:.35rem .6rem}select{display:block;width:100%}
+h1{font-size:1.55rem;margin:.1rem 0 1rem}h2{font-size:1.1rem;margin:1rem 0 .3rem}p{margin:.4rem 0}small{display:block;margin:.3rem 0 1rem}iframe{width:100%;height:52vh;border:0}
+</style>
+<h1>Philippine traffic and weather</h1>
+<header><label>Area<select id="area"><option value="14.60,120.98">Metro Manila</option><option value="16.41,120.60">Baguio</option><option value="10.32,123.89">Cebu City</option><option value="10.72,122.56">Iloilo City</option><option value="7.07,125.61">Davao City</option></select></label><button id="refresh">Refresh</button></header>
+<h2>Weather</h2><p aria-live="polite" id="weather"></p><small>Current model estimate · <a href="https://open-meteo.com/">Open-Meteo</a></small>
+<h2>Live traffic</h2><small id="notice">Waze community reports · Coverage varies by road.</small><iframe id="traffic" title="Waze live traffic"></iframe>
+<script>
+const field = id => document.getElementById(id);
+const area = field('area'), weather = field('weather'), traffic = field('traffic');
+const query = new URLSearchParams(location.search);
+if (query.has('lat') && query.has('lon')) {
+  const lat = Number(query.get('lat')), lon = Number(query.get('lon'));
+  if (lat >= 4 && lat <= 22 && lon >= 116 && lon <= 128) {
+    area.add(new Option('Selected map location', lat.toFixed(3) + ',' + lon.toFixed(3)), 0);
+    area.selectedIndex = 0;
+  }
+}
+if (Array.from(area.options).some(o => o.value === query.get('area'))) area.value = query.get('area');
+let generation = 0;
+async function refresh() {
+  const current = ++generation;
+  const [lat, lon] = area.value.split(',');
+  const page = new URL(location.href);
+  page.searchParams.set('area', area.value);
+  history.replaceState(null, '', page);
+  traffic.hidden = !navigator.onLine;
+  field('notice').textContent = navigator.onLine ? 'Waze community reports · Coverage varies by road.' : 'Reconnect to view live traffic.';
+  if (!navigator.onLine) { weather.textContent = 'Weather is unavailable offline.'; return; }
+  traffic.src = 'https://embed.waze.com/iframe?zoom=13&lat=' + lat + '&lon=' + lon;
+  weather.textContent = 'Loading weather…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const params = new URLSearchParams({latitude:lat, longitude:lon, current:'temperature_2m,precipitation,wind_speed_10m', timezone:'Asia/Manila'});
+    const response = await fetch('https://api.open-meteo.com/v1/forecast?' + params, {signal: controller.signal});
+    if (!response.ok) throw Error();
+    const {current: w} = await response.json();
+    if (!w || ![w.temperature_2m,w.precipitation,w.wind_speed_10m].every(Number.isFinite) || typeof w.time !== 'string') throw Error();
+    if (generation === current) weather.textContent = w.temperature_2m + ' °C · Rainfall ' + w.precipitation + ' mm · Wind ' + w.wind_speed_10m + ' km/h · ' + w.time.replace('T',' ') + ' PHT';
+  } catch { if (generation === current) weather.textContent = 'Weather unavailable. Try Refresh.'; }
+  finally { clearTimeout(timeout); }
+}
+area.onchange = field('refresh').onclick = refresh;
+window.addEventListener('online', refresh);
+window.addEventListener('offline', refresh);
+refresh();
+</script></html>

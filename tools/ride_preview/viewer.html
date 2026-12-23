@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lakbay preview · exported pictures</title>
+<style>body{font:15px system-ui,sans-serif;margin:16px;background:#f4f4f6}img{display:block;max-width:100%;width:540px;margin:8px 0 20px;box-shadow:0 2px 10px #0003}</style></head>
+<body><h1>Last saved or shared pictures</h1><p id="state">Loading…</p><div id="pages"></div>
+<script>
+const open = indexedDB.open('ride-preview', 1);
+open.onupgradeneeded = () => open.result.createObjectStore('export');
+open.onsuccess = () => {
+  const get = open.result.transaction('export').objectStore('export').get('last');
+  get.onsuccess = async () => {
+    const last = get.result;
+    if (!last) { state.textContent = 'Nothing exported yet. Use Save image or Share image in the ride summary.'; return; }
+    state.textContent = `${last.action}: ${last.pages.length} page(s), uploaded to tools/ride_preview/out/`;
+    for (let i = 0; i < last.pages.length; i++) {
+      const name = last.pages.length === 1 ? 'Lakbay-ride.png' : `Lakbay-ride-${String(i + 1).padStart(6, '0')}.png`;
+      const bytes = Uint8Array.from(atob(last.pages[i]), c => c.charCodeAt(0));
+      await fetch('/upload?name=' + name, {method: 'POST', body: bytes});
+      const label = document.createElement('p'); label.textContent = name;
+      const img = document.createElement('img'); img.src = '/out/' + name + '?' + Date.now(); img.alt = name;
+      pages.append(label, img);
+    }
+  };
+};
+</script></body></html>

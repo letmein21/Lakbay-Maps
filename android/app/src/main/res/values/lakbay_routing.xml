@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="routing_profile_car">Car</string>
+  <string name="routing_profile_motorcycle">Motorcycle</string>
+  <string name="motorcycle_routing_note">Motorcycle routes favor smoother roads. Check posted motorcycle access and engine-size limits.</string>
+</resources>

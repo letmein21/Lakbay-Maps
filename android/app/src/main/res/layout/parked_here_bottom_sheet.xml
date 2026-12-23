@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:paddingBottom="@dimen/margin_base">
+
+  <include layout="@layout/bottom_sheet_handle" />
+
+  <com.google.android.material.textview.MaterialTextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/margin_half"
+    android:paddingStart="@dimen/margin_base"
+    android:paddingEnd="@dimen/margin_base"
+    android:accessibilityHeading="true"
+    android:text="@string/parked_here"
+    android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+  <com.google.android.material.textview.MaterialTextView
+    android:id="@+id/parked_here_message"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/margin_quarter"
+    android:layout_marginBottom="@dimen/margin_half"
+    android:paddingStart="@dimen/margin_base"
+    android:paddingEnd="@dimen/margin_base"
+    android:accessibilityLiveRegion="polite"
+    android:text="@string/parked_here_description"
+    android:textAppearance="?attr/textAppearanceBodyMedium"
+    android:textColor="?android:textColorSecondary" />
+
+  <!-- One row per vehicle, added in code from parked_vehicle_row. -->
+  <LinearLayout
+    android:id="@+id/parked_vehicles"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" />
+</LinearLayout>

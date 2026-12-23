@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- colorPrimary (bg_primary) is a deep green in the dark theme, too close to the dark thumb and page.
+     The light accent green keeps the checked track at about 5.8:1 against the thumb and 8:1 against the page. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:state_enabled="false" android:state_checked="true" android:alpha="0.12" android:color="?attr/colorOnSurface" />
+  <item android:state_enabled="false" android:alpha="0.12" android:color="?attr/colorSurfaceContainerHighest" />
+  <item android:state_checked="true" android:color="@color/base_accent" />
+  <item android:color="?attr/colorSurfaceContainerHighest" />
+</selector>

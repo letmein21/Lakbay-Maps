@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:background="?selectableItemBackground"
+  android:clickable="true"
+  android:focusable="true"
+  android:gravity="center_vertical"
+  android:minHeight="56dp"
+  android:orientation="horizontal"
+  android:paddingStart="@dimen/margin_base"
+  android:paddingEnd="@dimen/margin_base">
+
+  <!-- The vehicle's map pin: a red circle with the white bookmark icon. -->
+  <com.google.android.material.imageview.ShapeableImageView
+    android:id="@+id/parked_vehicle_icon"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:layout_marginEnd="@dimen/margin_base"
+    android:background="@drawable/bg_parked_vehicle_icon"
+    android:importantForAccessibility="no"
+    android:padding="8dp"
+    app:tint="@android:color/white"
+    tools:srcCompat="@drawable/ic_motorcycle" />
+
+  <com.google.android.material.textview.MaterialTextView
+    android:id="@+id/parked_vehicle_label"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:textAppearance="?attr/textAppearanceBodyLarge"
+    tools:text="Motorcycle" />
+</LinearLayout>

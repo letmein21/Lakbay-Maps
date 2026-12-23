@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>Lakbay · Ride summary</title><script src="theme.js"></script><link rel="stylesheet" href="ride.css"></head>
+<body><div class="shell">
+<header class="app-bar"><button id="close" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.8 5.5-6.5 6.5 6.5 6.5"/></svg></button><span>Ride summary</span>
+  <button id="more" aria-label="Ride options" aria-controls="ride-options" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><circle cx="4.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19.5" cy="12" r="1.8"/></g></svg></button>
+  <div id="ride-options" class="options" hidden>
+    <button id="read">Read aloud</button><button id="save">Save image</button><button id="share">Share image</button>
+  </div>
+</header>
+<p id="status" role="status">Loading ride…</p>
+<main hidden>
+<section id="pager" tabindex="0" aria-label="Ride summary pages" aria-roledescription="carousel" data-page-index="0">
+<section class="activity-card">
+  <div class="activity-head"><h1 id="heading">Recorded ride</h1></div>
+  <div id="overview">
+    <p id="ride-date" class="metadata" hidden></p><p id="places" class="metadata" hidden></p>
+    <div id="stop-map-view">
+      <div class="map"><canvas id="route" width="780" height="410" role="img" aria-label="Recorded route" aria-describedby="stop-map-label"></canvas><span id="stop-map-pin" aria-hidden="true" hidden></span></div>
+      <div id="stop-map-detail" hidden><span id="stop-map-label"></span><button id="clear-map-stop" aria-label="Clear selected stop" aria-describedby="stop-map-label">Clear</button></div>
+    </div>
+    <div class="quick-stats">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 21m13-18 5 18m-9-17v3m0 4v3m0 4v2"/></svg><span><b id="distance"></b> km</span></span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span><b id="moving"></b> moving</span></span>
+      <button id="open-stops" aria-controls="stop-profile" aria-expanded="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6m4-6v6"/></svg><span><b id="stops"></b> <span id="stop-unit">stops</span></span></button>
+    </div>
+    <div class="map-caption"><span id="map-state" role="status"></span><small id="map-credit" hidden></small></div>
+  </div>
+  <div id="chart-panel" hidden><div class="chart-title">Time per lap <span id="chart-scale"></span></div><canvas id="chart" width="780" height="200" role="img" aria-label="Lap times are listed below"></canvas></div>
+</section>
+<section class="ride-details" id="ride-details">
+  <div class="detail-row"><span>Recorded time</span><strong id="elapsed"></strong></div>
+  <details id="stop-profile" class="stop-profile" hidden>
+    <summary><span class="section-label">Stops along the ride</span>
+    <span id="stop-track" class="stop-track" aria-hidden="true"></span>
+    <span class="strip-scale" aria-hidden="true"><span>0 km</span><span id="strip-end"></span></span></summary>
+    <p class="stop-list-hint">Choose a stop to see it on the map.</p>
+    <ol id="stop-list" aria-label="Stops by distance and duration"></ol>
+  </details>
+</section>
+<section class="splits"><div class="split-head"><h2>Lap times</h2><span id="lap-range"></span></div><ol id="laps" aria-label="Lap number, distance and time"></ol></section>
+<details class="definitions"><summary>How ride stats are calculated</summary><p id="timing-detail"></p><p>Lap times include stops. Moving time uses GPS speeds of at least 3.6 km/h. A stop lasts at least 10 seconds below this speed. Gaps over two minutes are excluded.</p></details>
+</section>
+<footer>
+<nav class="pager-bar" aria-label="Ride pages">
+  <div class="page-controls"><button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 7-5 5 5 5"/></svg></button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7 5 5-5 5"/></svg></button></div>
+  <button id="jump-open" aria-haspopup="dialog" aria-controls="lap-picker"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Find lap</button>
+</nav>
+<div class="destinations"><button id="open-map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5 6-2.5 7 2.5 6-2v16l-6 2.5-7-2.5-6 2zM8.5 3v16m7-14v16"/></svg> Map</button><button id="activity-tab" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M8 15h2l2-6 2 5h2"/></svg> Ride summary</button></div>
+</footer></main></div>
+<dialog id="lap-picker" aria-labelledby="jump-heading">
+  <div class="picker-head"><h2 id="jump-heading" tabindex="-1" autofocus>Find a lap</h2><button id="jump-close" aria-label="Close lap finder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
+  <form id="jump-form" novalidate>
+    <label for="lap-number">Lap number <span id="lap-limits"></span></label>
+    <div class="number-entry"><input id="lap-number" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-describedby="jump-error"><button id="jump-go" type="submit">Show lap</button></div>
+    <p id="jump-error" role="alert"></p>
+  </form>
+  <button id="jump-last"><span>Last lap <small id="jump-last-detail"></small></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 7 5 5-5 5"/></svg></button>
+</dialog>
+<script src="stats.js"></script><script src="ride-map.js"></script><script src="screen.js"></script></body></html>

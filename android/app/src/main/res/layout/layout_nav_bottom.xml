@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:id="@+id/nav_bottom_frame"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  tools:showIn="@layout/layout_nav">
+
+  <LinearLayout
+    android:id="@+id/line_frame"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true">
+
+    <include layout="@layout/bottom_sheet_handle" />
+    <include layout="@layout/layout_nav_bottom_numbers" />
+
+    <!-- Shown while off the route, in the collapsed panel too, so the driver sees it at a glance. -->
+    <LinearLayout
+      android:id="@+id/off_route_actions"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:paddingStart="@dimen/nav_bottom_gap"
+      android:paddingEnd="@dimen/nav_bottom_gap"
+      android:paddingBottom="@dimen/margin_half"
+      android:visibility="gone"
+      tools:visibility="visible">
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/off_route_back"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/nav_button_height"
+        android:layout_marginEnd="@dimen/margin_half"
+        android:layout_weight="1"
+        android:maxLines="2"
+        android:text="@string/off_route_back" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/off_route_new_route"
+        style="@style/MwmWidget.M3.Button"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/nav_button_height"
+        android:layout_weight="1"
+        android:maxLines="2"
+        android:text="@string/off_route_new_route"
+        android:textColor="@color/button_accent_text"
+        app:backgroundTint="@color/base_accent"
+        tools:text="New route (12)" />
+    </LinearLayout>
+
+    <!-- Trip pace: arrival at the steady speed the driver chose. -->
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/trip_pace_line"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center"
+      android:paddingStart="@dimen/nav_bottom_gap"
+      android:paddingEnd="@dimen/nav_bottom_gap"
+      android:paddingBottom="@dimen/margin_quarter"
+      android:textAppearance="?attr/textAppearanceBodyMedium"
+      android:visibility="gone"
+      tools:text="At 50 km/h: arrive 3:52 PM, 1 h 12 min left"
+      tools:visibility="visible" />
+
+    <app.organicmaps.widget.RouteProgressBar
+      android:id="@+id/navigation_progress"
+      style="@style/Widget.Material3.LinearProgressIndicator"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginEnd="@dimen/margin_half"
+      android:layout_marginStart="@dimen/margin_half"/>
+
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/content_frame"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/nav_menu_content_height"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/nav_bottom_gap"
+    android:paddingEnd="@dimen/nav_bottom_gap"
+    tools:background="#300000FF">
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/tts_volume"
+      android:layout_width="0dp"
+      android:layout_height="@dimen/nav_icon_size"
+      android:layout_weight="0.2"
+      android:background="?selectableItemBackgroundBorderless"
+      android:scaleType="center"
+      app:srcCompat="@drawable/ic_voice_on" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/settings"
+      android:layout_width="0dp"
+      android:layout_height="@dimen/nav_icon_size"
+      android:layout_marginEnd="@dimen/nav_bottom_gap"
+      android:layout_weight="0.2"
+      android:background="?selectableItemBackgroundBorderless"
+      android:scaleType="center"
+      android:contentDescription="@string/settings"
+      app:srcCompat="@drawable/ic_settings"
+      app:tint="?iconTint" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/track_recording"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/nav_icon_size"
+        android:layout_weight="0.2"
+        android:padding="12dp"
+        android:background="?selectableItemBackgroundBorderless"
+        android:contentDescription="@string/start_track_recording"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/ic_track_recording_status"
+        app:tint="?iconTint" />
+
+    <com.google.android.material.button.MaterialButton
+      android:id="@+id/stop"
+      android:layout_width="0dp"
+      android:layout_height="@dimen/nav_button_height"
+      android:layout_weight="0.4"
+      android:minWidth="@dimen/start_button_width"
+      style="@style/MwmWidget.M3.Button"
+      android:text="@string/navigation_stop_button"
+      android:textAllCaps="true"
+      android:textColor="@color/button_red_text"
+      android:textStyle="bold"
+      app:backgroundTint="@color/base_red" />
+
+  </LinearLayout>
+
+  <LinearLayout
+    android:id="@+id/route_tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/nav_bottom_gap"
+    android:paddingEnd="@dimen/nav_bottom_gap"
+    android:paddingBottom="@dimen/margin_base">
+
+    <com.google.android.material.button.MaterialButton
+      android:id="@+id/nav_route_choices"
+      style="@style/Widget.Material3.Button.TonalButton"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginEnd="@dimen/margin_half"
+      android:layout_weight="1"
+      android:minHeight="@dimen/nav_button_height"
+      android:text="@string/route_choices"
+      app:icon="@drawable/ic_alt_route" />
+
+    <com.google.android.material.button.MaterialButton
+      android:id="@+id/nav_traffic_google_maps"
+      style="@style/Widget.Material3.Button.TonalButton"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:contentDescription="@string/traffic_in_google_maps_description"
+      android:minHeight="@dimen/nav_button_height"
+      android:text="@string/traffic_in_google_maps"
+      app:icon="@drawable/ic_traffic_light" />
+  </LinearLayout>
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/nav_bottom_gap"
+    android:paddingEnd="@dimen/nav_bottom_gap"
+    android:paddingBottom="@dimen/margin_base">
+
+    <com.google.android.material.button.MaterialButton
+      android:id="@+id/nav_trip_pace"
+      style="@style/Widget.Material3.Button.TonalButton"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginEnd="@dimen/margin_half"
+      android:layout_weight="1"
+      android:minHeight="@dimen/nav_button_height"
+      android:text="@string/trip_pace"
+      app:icon="@drawable/ic_speed" />
+
+    <com.google.android.material.button.MaterialButton
+      android:id="@+id/nav_trip_status"
+      style="@style/Widget.Material3.Button.TonalButton"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:minHeight="@dimen/nav_button_height"
+      android:text="@string/trip_status_speak"
+      app:icon="@drawable/ic_voice_on" />
+  </LinearLayout>
+</LinearLayout>
