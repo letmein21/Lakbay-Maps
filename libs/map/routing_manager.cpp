@@ -420,6 +420,48 @@ void RoutingManager::ResetRoadSpeedLimitCache()
   m_roadSpeedLimit.reset();
 }
 
+// Calculates route choices on its own thread, so the active route and its router are untouched.
+struct RoutingManager::RouteChoicesWorker
+{
+  /// Request state, shared with results queued for the GUI thread, which may run after the worker is gone.
+  struct Requests
+  {
+    std::mutex m_mutex;
+    uint64_t m_generation = 0;
+    /// The calculation in progress, guarded by |m_mutex|.
+    RouterDelegate * m_delegate = nullptr;
+
+    /// Stops the calculation in progress and makes queued requests and results obsolete.
+    uint64_t Cancel()
+    {
+      std::lock_guard lock(m_mutex);
+      if (m_delegate)
+        m_delegate->Cancel();
+      return ++m_generation;
+    }
+
+    bool IsCurrent(uint64_t generation)
+    {
+      std::lock_guard lock(m_mutex);
+      return generation == m_generation;
+    }
+  };
+
+  ~RouteChoicesWorker()
+  {
+    m_requests->Cancel();
+    m_thread.ShutdownAndJoin();
+  }
+
+  std::shared_ptr<Requests> m_requests = std::make_shared<Requests>();
+
+  // Used only on |m_thread|.
+  std::unique_ptr<IndexRouter> m_router;
+  RouterType m_routerType = RouterType::Count;
+
+  base::DelayedThreadPool m_thread{1 /* threadsCount */, base::DelayedThreadPool::Exit::SkipPending};
+};
+
 RoutingManager::RoutingManager(Callbacks && callbacks, Delegate & delegate)
   : m_callbacks(std::move(callbacks))
   , m_delegate(delegate)
@@ -500,48 +542,6 @@ RoutingManager::RoutingManager(Callbacks && callbacks, Delegate & delegate)
     });
   });
 }
-
-// Calculates route choices on its own thread, so the active route and its router are untouched.
-struct RoutingManager::RouteChoicesWorker
-{
-  /// Request state, shared with results queued for the GUI thread, which may run after the worker is gone.
-  struct Requests
-  {
-    std::mutex m_mutex;
-    uint64_t m_generation = 0;
-    /// The calculation in progress, guarded by |m_mutex|.
-    RouterDelegate * m_delegate = nullptr;
-
-    /// Stops the calculation in progress and makes queued requests and results obsolete.
-    uint64_t Cancel()
-    {
-      std::lock_guard lock(m_mutex);
-      if (m_delegate)
-        m_delegate->Cancel();
-      return ++m_generation;
-    }
-
-    bool IsCurrent(uint64_t generation)
-    {
-      std::lock_guard lock(m_mutex);
-      return generation == m_generation;
-    }
-  };
-
-  ~RouteChoicesWorker()
-  {
-    m_requests->Cancel();
-    m_thread.ShutdownAndJoin();
-  }
-
-  std::shared_ptr<Requests> m_requests = std::make_shared<Requests>();
-
-  // Used only on |m_thread|.
-  std::unique_ptr<IndexRouter> m_router;
-  RouterType m_routerType = RouterType::Count;
-
-  base::DelayedThreadPool m_thread{1 /* threadsCount */, base::DelayedThreadPool::Exit::SkipPending};
-};
 
 RoutingManager::~RoutingManager() = default;
 
