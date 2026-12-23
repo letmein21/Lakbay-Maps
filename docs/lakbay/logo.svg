@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Lakbay logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4D57"/>
+      <stop offset="100%" stop-color="#0F2A31"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD98A"/>
+      <stop offset="100%" stop-color="#F5B44C"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded app badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="none" stroke="#FFC66B" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- Subtle compass arc -->
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#FFF5DF" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="6 8"/>
+  <!-- Stylized route path -->
+  <path d="M32 86 L46 86 C54 86 58 80 62 72 L68 58 C72 50 76 46 84 46 L90 46"
+        fill="none" stroke="#FFF5DF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Origin dot -->
+  <circle cx="32" cy="86" r="8.5" fill="url(#gold)"/>
+  <circle cx="32" cy="86" r="3.5" fill="#0F2A31"/>
+  <!-- Directional arrowhead -->
+  <path d="M84 32 L106 46 L84 60 Z" fill="url(#gold)"/>
+</svg>
